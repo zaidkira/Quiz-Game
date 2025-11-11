@@ -3,49 +3,71 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quiz Game</title>
+    <meta name="description" content="Test your knowledge with this interactive quiz game!" />
+    <title>Quiz Game - Test Your Knowledge</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="container">
       <!-- Start Screen -->
       <div class="screen active" id="start-screen">
-        <h1>Quiz Time!</h1>
-        <p>Test your knowledge with these fun questions</p>
-        <button id="start-btn">Start Quiz</button>
+        <div class="icon">🧠</div>
+        <h1>Quiz Challenge</h1>
+        <p>Test your knowledge with 10 exciting questions!</p>
+        <div class="features">
+          <span>⏱️ Timer</span>
+          <span>📊 Score Tracking</span>
+          <span>🎯 Instant Feedback</span>
+        </div>
+        <button id="start-btn" class="btn-primary">Start Quiz</button>
       </div>
 
       <!-- Quiz Screen -->
       <div class="screen" id="quiz-screen">
         <div class="quiz-header">
-          <h2 id="question-text">Question goes here</h2>
-          <div class="quiz-info">
-            <p>
-              Question <span id="current-question">1</span> of
-              <span id="total-questions">5</span>
-            </p>
-            <p>Score: <span id="score">0</span></p>
+          <div class="quiz-stats">
+            <div class="stat-item">
+              <span class="stat-label">Question</span>
+              <span class="stat-value" id="current-question">1</span>/<span id="total-questions">10</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Score</span>
+              <span class="stat-value" id="score">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Time</span>
+              <span class="stat-value timer" id="timer">30</span>s
+            </div>
           </div>
+          <h2 id="question-text">Question goes here</h2>
         </div>
 
         <div id="answers-container" class="answers-container"></div>
 
-        <div class="progress-bar">
-          <div id="progress" class="progress"></div>
+        <div class="progress-section">
+          <div class="progress-bar">
+            <div id="progress" class="progress"></div>
+          </div>
+          <p class="progress-text"><span id="progress-percent">0</span>% Complete</p>
         </div>
       </div>
 
       <!-- Result Screen -->
       <div id="result-screen" class="screen">
-        <h1>Quiz Results</h1>
+        <div class="result-icon" id="result-icon">🎉</div>
+        <h1>Quiz Complete!</h1>
         <div class="result-info">
-          <p>
-            You scored <span id="final-score">0</span> out of
-            <span id="max-score">5</span>
-          </p>
-          <div id="result-message">Good job!</div>
+          <div class="score-display">
+            <span class="score-number" id="final-score">0</span>
+            <span class="score-divider">/</span>
+            <span class="score-total" id="max-score">10</span>
+          </div>
+          <div class="percentage" id="percentage">0%</div>
+          <div id="result-message" class="result-message">Good job!</div>
         </div>
-        <button id="restart-btn">Restart Quiz</button>
+        <div class="result-actions">
+          <button id="restart-btn" class="btn-primary">Play Again</button>
+        </div>
       </div>
     </div>
 
